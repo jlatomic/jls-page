@@ -169,9 +169,12 @@ const html = `<!DOCTYPE html>
 </body>
 </html>`;
 
+const HOST = process.env.HOST || '127.0.0.1';
+const PORT = Number(process.env.PORT) || 8002;
+
 http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
   res.end(html);
-}).listen(8002, () => {
-  console.log('Matrix en http://localhost:8002');
-});     
+}).listen(PORT, HOST, () => {
+  console.log(`Matrix en http://${HOST}:${PORT}`);
+});
